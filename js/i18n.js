@@ -9,7 +9,7 @@ export const STR = {
     about: 'Об источниках', close: 'Закрыть', langAria: 'Язык',
     aboutHtml: `<p>Учебный тренажёр для внутреннего использования. Все изображения <b>схематичные</b> и нарисованы программой.</p>
       <p>Названия, описания, задачи и ответы составлены Claude (ИИ) и <b>ждут проверки преподавателем</b>. Их легко поправить: они лежат в файлах <code>js/data/*.js</code>.</p>
-      <p>Кривые (ЭКГ, давление, спирограмма) — <b>модели</b>, рассчитанные программой, а не записи пациентов. 3D-движок: three.js (MIT). Шрифты — стандартные шрифты Windows, интернет не нужен.</p>`,
+      <p>Кривые (ЭКГ, давление, спирограмма) — <b>модели</b>, рассчитанные программой, а не записи пациентов. 3D-движок: three.js (MIT). Шрифты и иконки лежат в самом сайте (список ниже), интернет не нужен.</p>`,
     // микроскоп
     objective: 'Объектив', oilAdd: 'Капнуть иммерсионное масло', oilOn: 'Иммерсионное масло нанесено',
     fineFocus: 'Микровинт', focusUp: 'Микровинт вверх', focusDown: 'Микровинт вниз', sharpness: 'Резкость',
@@ -30,7 +30,7 @@ export const STR = {
     about: 'About sources', close: 'Close', langAria: 'Language',
     aboutHtml: `<p>A teaching trainer for internal use. All images are <b>schematic</b> and drawn by the program.</p>
       <p>Names, descriptions, problems and answers were written by Claude (AI) and are <b>awaiting review by a teacher</b>. They are easy to fix in the <code>js/data/*.js</code> files.</p>
-      <p>Curves (ECG, pressure, spirogram) are <b>models</b> computed by the program, not patient recordings. 3D engine: three.js (MIT). Fonts are standard Windows fonts, no internet needed.</p>`,
+      <p>Curves (ECG, pressure, spirogram) are <b>models</b> computed by the program, not patient recordings. 3D engine: three.js (MIT). Fonts and icons are bundled with the site (listed below), no internet needed.</p>`,
     objective: 'Objective', oilAdd: 'Add immersion oil', oilOn: 'Immersion oil applied',
     fineFocus: 'Fine focus', focusUp: 'Fine focus up', focusDown: 'Fine focus down', sharpness: 'Sharpness',
     scopeAria: 'Microscope field of view. Drag to move the slide; mouse wheel or PgUp/PgDn — fine focus; arrows — move the slide; 1, 2, 3 — objectives.',
