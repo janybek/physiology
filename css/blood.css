@@ -1,1 +1,136 @@
-/* Стили раздела blood */
+/* Стили раздела blood (Кровь) */
+.bl-view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.bl-view > .layout-3, .bl-view > .layout-1 { flex: 1; }
+
+/* Переключатель режимов внутри подвкладки */
+.bl-seg { display: flex; gap: 4px; padding: 8px 20px; background: var(--paper); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.bl-seg button { border: 0; background: transparent; border-bottom: 3px solid transparent; padding: 6px 12px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.bl-seg button[aria-selected="true"] { color: var(--rust); border-bottom-color: var(--rust); }
+
+.bl-sheet { display: grid; gap: 16px; align-content: start; }
+.bl-block { margin: 0; }
+.bl-h2 { font-size: 18px; margin: 0 0 10px; }
+.bl-text p { margin: 8px 0; }
+.bl-q { margin-bottom: 10px; }
+.bl-qt { margin: 0 0 10px; }
+.bl-note { font-size: 12px; color: var(--bench-soft); }
+.bl-sheet .bl-note, .card .bl-note { color: var(--ink-soft); }
+.bl-schem { margin: 0; font-size: 12px; color: var(--bench-soft); }
+.bl-scroll { overflow-x: auto; }
+.bl-tbl { border-collapse: collapse; width: 100%; font-size: 14px; }
+.bl-tbl td, .bl-tbl th { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.bl-tbl td.num { white-space: nowrap; }
+.bl-field { display: grid; gap: 4px; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.bl-field input, .bl-field select { font: 16px var(--num); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; width: 100%; max-width: 260px; }
+.bl-check { display: flex; gap: 8px; align-items: center; margin: 12px 0; font-size: 14px; cursor: pointer; }
+.bl-check input { width: 18px; height: 18px; accent-color: var(--green); }
+.bl-formula { background: var(--paper); border-radius: 8px; padding: 8px 10px; margin: 0 0 6px; }
+.bl-counter { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; background: var(--paper); margin-bottom: 10px; font-size: 15px; }
+.bl-counter b { font-size: 20px; }
+.bl-sc { font-family: var(--ui); font-style: normal; color: var(--ink-soft); }
+
+/* ---- Группы крови ---- */
+.bl-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bl-tool { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.05); color: var(--bench-ink); border-radius: 10px; padding: 7px 10px; font-size: 13.5px; min-height: 40px; text-align: left; }
+.bl-tool[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--bench); }
+.bl-sw { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.3); flex: none; }
+.bl-sw.small { width: 9px; height: 9px; }
+.bl-stick { width: 22px; height: 4px; border-radius: 2px; background: #D7C19A; flex: none; transform: rotate(-30deg); }
+.bl-stickst { font-size: 12.5px; color: var(--bench-soft); margin-left: 6px; }
+.bench .ghost-btn { background: transparent; color: var(--bench-ink); border-color: rgba(255,255,255,.3); }
+.bl-plate { position: relative; height: clamp(250px, 42vh, 380px); }
+.bl-plate canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.bl-timer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bl-clock { font-size: 22px; color: #fff; min-width: 120px; }
+.bl-log { margin: 0; padding-left: 20px; font-size: 13.5px; color: #C9D8E6; min-height: 3em; }
+.bl-log li { margin-bottom: 2px; }
+.bl-log li.warn { color: #F3C27A; }
+.bl-log li.bad { color: #FF8C96; font-weight: 600; }
+.bl-steps { padding-left: 20px; margin: 0 0 8px; font-size: 14px; }
+.bl-steps li { margin-bottom: 5px; color: var(--ink-soft); }
+.bl-steps li.done { color: var(--ok); }
+.bl-steps li.done::marker { content: '✓ '; }
+.bl-compat { border-collapse: collapse; min-width: 420px; }
+.bl-compat th, .bl-compat td { border: 1px solid var(--line); padding: 4px; text-align: center; font-size: 14px; }
+.bl-compat th small { color: var(--ink-soft); font-family: var(--num); }
+.bl-cc { width: 54px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 20px; font-weight: 700; color: var(--ok); }
+.bl-cc.on { background: #E3F1E8; border-color: var(--ok); }
+.bl-cc.bad { background: #F8E4DC; border-color: var(--bad); color: var(--bad); }
+.bl-cc.good { box-shadow: inset 0 0 0 2px var(--ok); }
+
+/* ---- Камера Горяева, мазок ---- */
+.bl-scopebox { flex: none; display: flex; }
+.bl-scopebox > .scope { flex: 1; }
+.bl-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.bl-key { display: grid; gap: 2px; justify-items: center; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 4px; min-height: 62px; font-size: 12.5px; line-height: 1.2; text-align: center; }
+.bl-key b { font-size: 20px; color: var(--green); }
+.bl-key:active:not(:disabled) { background: var(--green-soft); }
+.bl-msg { min-height: 1.5em; font-size: 13.5px; margin: 8px 0; color: var(--ok); }
+.bl-msg.warn { color: var(--bad); }
+.bl-celllist { display: grid; gap: 6px; }
+.bl-celllist .ghost-btn { text-align: left; padding: 8px 11px; }
+.bl-cellcard h3 { margin: 0; }
+.bl-cellcard .la { margin: 2px 0 8px; font-size: 17px; color: var(--ink-soft); }
+.bl-cellpic { display: block; width: 160px; height: 160px; margin: 6px auto 10px; }
+.bl-formula-t { margin: 8px 0 12px; }
+
+/* ---- Гемостаз ---- */
+.bl-hemo { max-width: 1200px; }
+.bl-casc { display: grid; gap: 10px; margin: 10px 0 14px; }
+.bl-phase { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--rust); border-radius: 10px; padding: 10px 12px; }
+.bl-phase h3 { font-size: 14.5px; margin: 0 0 8px; }
+.bl-path { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 8px; }
+.bl-path.bl-common { grid-template-columns: minmax(0, 1fr); }
+.bl-ph { font-weight: 600; font-size: 13.5px; color: var(--green); }
+.bl-flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; }
+.bl-arr { color: var(--ink-soft); font-weight: 700; }
+.bl-trig { color: var(--ink-soft); font-style: italic; }
+.bl-co { font-size: 12.5px; color: var(--ink-soft); }
+.bl-prod { color: var(--rust); }
+.bl-slot { min-width: 58px; height: 40px; border: 2px dashed #9AA6B4; border-radius: 8px; background: #F7F9FB; font: 700 16px var(--num); color: var(--ink-soft); padding: 0 8px; }
+.bl-slot small { font-size: 12px; }
+.bl-slot.filled { border-style: solid; border-color: var(--green); background: var(--green-soft); color: var(--ink); }
+.bl-slot.good { border-color: var(--ok); background: #E3F1E8; }
+.bl-slot.bad { border-color: var(--bad); background: #F8E4DC; }
+.bl-slot.blocked { outline: 3px solid var(--rust); outline-offset: 2px; background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(192,48,63,.18) 6px 9px); }
+.bl-pool { display: flex; flex-wrap: wrap; gap: 6px; }
+.bl-chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; font-size: 13px; min-height: 38px; }
+.bl-chip b { font-family: var(--num); color: var(--rust); }
+.bl-chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.bl-chip[aria-pressed="true"] b { color: #FFB4BC; }
+.bl-tv { font-weight: 600; }
+.bl-tv.t0 { color: var(--ok); } .bl-tv.t1 { color: #B7791F; } .bl-tv.t2 { color: var(--bad); }
+.bl-steps-opts { margin-top: 10px; }
+.bl-pltpic { margin-top: 14px; }
+.bl-pltpic canvas { display: block; width: 100%; height: 170px; }
+.bl-esrgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+.bl-esrwrap { height: 440px; }
+.bl-hctwrap { height: 300px; }
+.bl-esrwrap canvas, .bl-hctwrap canvas, .bl-osmowrap canvas { display: block; width: 100%; height: 100%; }
+.bl-esrgrid .row { margin: 8px 0; }
+.bl-osmowrap { height: 280px; background: linear-gradient(#FFFFFF, #F1F4F7); border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; cursor: pointer; }
+.bl-osmo-bottom { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px; align-items: start; }
+.bl-micro canvas { display: block; width: 220px; height: 120px; border-radius: 8px; }
+.bl-micro p { margin: 8px 0 0; }
+
+@media (max-width: 900px) {
+  .bl-esrgrid, .bl-osmo-bottom { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .bl-seg { padding: 6px 10px; }
+  .bl-seg button { padding: 8px 10px; }
+  .bl-plate { height: 400px; }
+  .bl-tool { flex: 1 1 calc(50% - 6px); font-size: 13px; }
+  .bl-path { grid-template-columns: 1fr; gap: 4px; }
+  .bl-esrwrap { height: 420px; }
+  .bl-osmowrap { height: 240px; }
+  .bl-slot { min-width: 52px; height: 44px; }
+  .bl-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bl-key { min-height: 66px; }
+  .bl-scopebox { min-height: auto; }
+}
+/* На телефоне счётчик/ответ — сразу под микроскопом, справка — ниже */
+@media (max-width: 760px) {
+  .bl-view .layout-3 > .panel:first-child { order: 2; }
+  .bl-view .layout-3 > .panel:last-child { order: 1; }
+}

@@ -2,14 +2,9 @@
 // Каждый раздел — модуль js/sec/<id>.js: export default { id, init(root), show?() }.
 // init вызывается один раз при первом открытии вкладки; root — пустой <main> раздела.
 import { t, lang, setLang, applyStatic } from './i18n.js';
-import heart from './sec/heart.js';
-import excit from './sec/excit.js';
-import neuro from './sec/neuro.js';
-import resp from './sec/resp.js';
-import blood from './sec/blood.js';
-import circ from './sec/circ.js';
 
-const SECTIONS = [heart, excit, neuro, resp, blood, circ];
+// Разделы грузятся по отдельности: ошибка в одном не ломает остальные.
+const SECTIONS = ['heart', 'excit', 'neuro', 'resp', 'blood', 'circ'].map((id) => ({ id, mod: null }));
 const started = new Set();
 
 applyStatic();
@@ -33,8 +28,10 @@ for (const s of SECTIONS) {
   pages.append(m);
 }
 
-function show(id) {
-  // адрес вида #genetics/pedigree: раздел и подраздел
+let showSeq = 0;
+async function show(id) {
+  // адрес вида #heart/ecg: раздел и подраздел
+  const seq = ++showSeq;
   const [secId, sub] = id.split('/');
   const s = SECTIONS.find((x) => x.id === secId) ?? SECTIONS[0];
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.page === s.id)));
@@ -44,12 +41,23 @@ function show(id) {
   const root = document.getElementById(`page-${s.id}`);
   if (!started.has(s.id)) {
     started.add(s.id);
-    try { s.init(root); } catch (e) { console.error(e); root.textContent = String(e); }
+    try {
+      s.mod = (await import(`./sec/${s.id}.js`)).default;
+      s.mod.init(root);
+    } catch (e) {
+      console.error(e);
+      s.mod = null;
+      root.innerHTML = `<div class="layout-1"><div class="sheet"><p>${t('secError')}</p></div></div>`;
+    }
   }
-  s.show?.(sub);
+  if (!s.mod) {
+    // модуль ещё грузится (повторный вызов) — дождаться
+    while (!s.mod && started.has(s.id) && root.querySelector('.sheet') === null) await new Promise((r) => setTimeout(r, 30));
+  }
+  if (seq === showSeq) s.mod?.show?.(sub);
 }
 addEventListener('hashchange', () => show(location.hash.slice(1)));
-show(location.hash.slice(1));
+window.__ready = show(location.hash.slice(1));
 
 const dlg = document.getElementById('aboutDlg');
 document.getElementById('aboutBtn').addEventListener('click', () => dlg.showModal());
