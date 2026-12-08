@@ -1,1 +1,188 @@
-/* neuro */
+/* Стили раздела neuro (Нервная система). Префикс классов: ns- */
+.ns-wrap, .ns-pane { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.ns-pane > .layout-2 { flex: 1; }
+.ns-pane .layout-2 { grid-template-columns: minmax(0, 1fr) 400px; }
+.ns-pane .stage { background: radial-gradient(ellipse at 50% 40%, #1B2B3D, var(--bench)); }
+.ns-svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.ns-cap { margin: 0; font-size: 12.5px; color: var(--bench-soft); }
+.ns-mt { margin-top: 12px; }
+.ns-q { margin: 6px 0 10px; }
+
+/* Подписи SVG */
+.ns-lbl { font: 600 19px var(--ui); fill: #C9D6E4; paint-order: stroke; stroke: var(--bench); stroke-width: 4px; stroke-linejoin: round; }
+.ns-lbl-s { font-size: 16px; }
+.ns-lbl-xs { font-size: 13px; }
+.ns-lbl-blue { fill: var(--tr-blue); }
+.ns-lbl-amber { fill: var(--tr-amber); }
+.ns-lbl-red { fill: var(--tr-red); }
+.ns-lbl-green { fill: var(--tr-ecg); }
+.ns-counter { font-size: 28px; font-weight: 700; fill: #FFE27A; }
+.ns-mark { display: none; }
+.ns-mark.on { display: inline; }
+.ns-dot { fill: #fff; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #9FD3FF); pointer-events: none; }
+.ns-dot-s { fill: var(--tr-amber); r: 5px; }
+.ns-dot-inh { fill: #C9D3DE; }
+
+/* Зоны щелчка на дуге */
+.ns-hot { fill: transparent; stroke: transparent; stroke-width: 2.5; pointer-events: none; }
+.ns-clickable .ns-hot { pointer-events: all; cursor: pointer; stroke: rgba(255, 255, 255, .16); stroke-dasharray: 5 5; }
+.ns-clickable .ns-hot:hover { stroke: rgba(255, 255, 255, .7); fill: rgba(255, 255, 255, .06); }
+.ns-hot.ns-sel { stroke: #FFE27A !important; stroke-dasharray: none !important; fill: rgba(255, 226, 122, .10) !important; }
+.ns-hot.ns-found { stroke: var(--tr-ecg) !important; stroke-dasharray: none !important; }
+.ns-hot.ns-bad { animation: ns-bad .7s ease-out; }
+@keyframes ns-bad { 0%, 60% { stroke: var(--tr-red); fill: rgba(255, 90, 106, .25); stroke-dasharray: none; } }
+.ns-badge circle { fill: var(--tr-ecg); }
+.ns-badge text { font: 700 17px var(--num); fill: var(--bench); }
+
+.ns-info h3, .ns-rcard h3, .ns-h3 { margin: 0 0 6px; font-size: 16px; }
+.ns-info p { margin: 0; }
+.ns-info { margin-bottom: 12px; }
+.ns-ol { margin: 8px 0; padding-left: 22px; }
+.ns-ol li { margin-bottom: 3px; }
+.ns-ol li.cur { font-weight: 700; color: var(--green); }
+.ns-linkbtns button { min-height: 44px; }
+
+/* Ползунки */
+.ns-range1 { display: block; margin: 10px 0; font-size: 14px; }
+.ns-range1 input { display: block; width: 100%; margin-top: 6px; accent-color: var(--green); height: 28px; }
+.ns-check { display: flex; gap: 8px; align-items: center; margin: 10px 0; font-size: 14px; cursor: pointer; }
+.ns-check input { width: 20px; height: 20px; accent-color: var(--rust); }
+
+/* Время рефлекса: полосы */
+.ns-bars { margin-top: 14px; display: grid; gap: 12px; }
+.ns-bar { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.ns-bar.cur { border-color: var(--green); background: var(--green-soft); }
+.ns-bar-h { font-size: 14px; margin-bottom: 6px; }
+.ns-bar-track { display: flex; height: 16px; background: var(--paper); border-radius: 4px; overflow: hidden; }
+.ns-bar-track span { display: block; height: 100%; min-width: 2px; }
+.ns-bar-d { font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; }
+.ns-seg-aff { background: #4C8FD6; }
+.ns-seg-cen { background: #E0A93B; }
+.ns-seg-eff { background: #C0303F; }
+.ns-seg-nmj { background: #7B5CC4; }
+.ns-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0; font-size: 12.5px; color: var(--ink-soft); }
+.ns-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.ns-sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; font-style: normal; }
+
+/* Рефлексы */
+.ns-rhot { fill: rgba(255, 194, 74, .16); stroke: var(--tr-amber); stroke-width: 2; stroke-dasharray: 4 3; cursor: pointer; }
+.ns-rhot:hover { fill: rgba(255, 194, 74, .35); }
+.ns-rhot.ns-sel { stroke: #fff; stroke-dasharray: none; fill: rgba(255, 255, 255, .18); }
+.ns-hidehot .ns-rhot { display: none; }
+.ns-cell { fill: #1E2E40; stroke: #2A3D54; }
+.ns-cell.on { fill: var(--tr-red); stroke: #FFB0B8; }
+.ns-seglbl { font-size: 21px; font-weight: 700; fill: var(--tr-red); paint-order: stroke; stroke: var(--bench); stroke-width: 4px; }
+.ns-brainlbl { fill: var(--tr-red); }
+.ns-dl { display: grid; grid-template-columns: 128px 1fr; gap: 6px 10px; margin: 0; font-size: 14px; }
+.ns-dl dt { color: var(--ink-soft); }
+.ns-dl dd { margin: 0; }
+.ns-segbig { font-size: 18px; color: var(--rust); }
+.ns-rlist { display: grid; gap: 6px; margin-top: 12px; }
+.ns-rlist button { display: flex; justify-content: space-between; gap: 10px; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 12px; min-height: 42px; }
+.ns-rlist button:hover { border-color: var(--ink); }
+.ns-rlist button.cur { border-color: var(--rust); background: #FBEDEE; }
+.ns-rlist b { color: var(--rust); white-space: nowrap; }
+
+/* ВНС: схема путей (HTML) */
+.ns-scheme { display: grid; gap: 10px; align-content: start; flex: 1; overflow-y: auto; }
+.ns-path { --k: var(--tr-red); display: block; width: 100%; text-align: left; background: var(--bench-2); border: 1px solid #22364C; border-radius: 12px; padding: 8px 12px 12px; color: var(--bench-ink); }
+.ns-path:hover { border-color: #56708C; }
+.ns-path.cur { border-color: var(--k); box-shadow: 0 0 0 1px var(--k); }
+.ns-path.k-para { --k: var(--tr-blue); }
+.ns-path.k-soma { --k: var(--tr-amber); }
+.ns-pname { display: block; font-weight: 700; font-size: 14px; color: var(--k); margin-bottom: 8px; }
+.ns-prow { display: flex; align-items: center; gap: 0; }
+.ns-pc, .ns-po { flex: 0 0 23%; font-size: 12.5px; line-height: 1.25; padding: 6px 8px; border-radius: 8px; background: #0C1520; border: 1px solid #2A3D54; }
+.ns-po { text-align: right; }
+.ns-fib { position: relative; height: 0; border-top: 3px solid var(--k); margin: 0 2px; min-width: 20px; }
+.ns-fib.post { border-top-style: dashed; }
+.ns-fib.blood { border-top: 3px dotted #FF9AA5; }
+.ns-fib em { position: absolute; right: 2px; bottom: 6px; font: 600 12.5px var(--num); font-style: normal; color: #FFE27A; white-space: nowrap; }
+.ns-gdot { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 3px rgba(255, 255, 255, .15); }
+.ns-chrom { flex: none; font-size: 11.5px; padding: 3px 6px; border-radius: 6px; background: #3A1820; border: 1px solid var(--k); max-width: 90px; line-height: 1.15; }
+.ns-legend-d { color: var(--bench-soft); }
+.ns-ln { display: inline-block; width: 26px; border-top: 3px solid var(--bench-soft); }
+.ns-ln.dash { border-top-style: dashed; }
+.ns-sw.k-symp { background: var(--tr-red); } .ns-sw.k-para { background: var(--tr-blue); } .ns-sw.k-soma { background: var(--tr-amber); }
+.ns-reclist { margin: 12px 0 0; padding-left: 18px; font-size: 13.5px; }
+
+/* ВНС: силуэт */
+.ns-card rect { fill: var(--bench-2); stroke: #2A3D54; }
+.ns-cname { font: 600 14px var(--ui); fill: var(--bench-soft); }
+.ns-cval { font-size: 19px; font-weight: 700; fill: #fff; }
+.ns-carrow { font-size: 24px; fill: #93A7BE; }
+.ns-carrow.up { fill: var(--tr-amber); }
+.ns-carrow.down { fill: var(--tr-blue); }
+.ns-slider { margin: 6px 0 14px; }
+.ns-slider-l { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+.ns-slider-l span:first-child { color: #2B6CB0; } .ns-slider-l span:last-child { color: var(--rust); }
+.ns-slider input { width: 100%; height: 30px; accent-color: var(--ink); }
+.ns-slider-v { font-size: 14px; text-align: center; }
+.ns-otab { display: grid; gap: 4px; font-size: 13.5px; }
+.ns-orow { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.ns-omech { grid-column: 1 / -1; color: var(--ink-soft); font-size: 12.5px; }
+.ns-recbtns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ns-recbtns button { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 4px; font: 700 16px var(--num); min-height: 44px; }
+.ns-recbtns button:hover:not(:disabled) { border-color: var(--ink); }
+.ns-recbtns button.right { border-color: var(--ok); background: #E3F1E8; }
+.ns-recbtns button.wrong { border-color: var(--bad); background: #F8E4DC; }
+.ns-recbtns button:disabled { opacity: 1; }
+.opts button.picked { border-color: var(--ink); background: var(--green-soft); }
+.ns-match { display: grid; gap: 8px; }
+.ns-mrow { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.ns-mrow select { font: inherit; padding: 6px; border-radius: 8px; border: 1px solid var(--line); min-height: 38px; width: 100%; }
+.ns-mrow.right { border-color: var(--ok); background: #EEF7F1; }
+.ns-mrow.wrong { border-color: var(--bad); background: #FBEFEA; }
+.ns-fix { color: var(--bad); font-style: normal; font-weight: 600; font-size: 13px; }
+
+/* Нервные центры */
+.ns-osc { display: block; width: 100%; height: 100%; }
+.ns-sumbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.ns-sbtn { border: 1px solid #2A3D54; background: var(--bench-2); color: var(--bench-ink); border-radius: 10px; padding: 9px 14px; font-weight: 600; min-height: 44px; }
+.ns-sbtn:hover { border-color: #93A7BE; }
+.ns-sbtn.k-E1, .ns-sbtn.k-E2 { border-color: var(--tr-ecg); }
+.ns-sbtn.k-I { border-color: var(--tr-red); }
+.ns-sumbtns-p { margin: 8px 0; }
+.ns-limb.on { stroke: var(--tr-amber); }
+.ns-cordseg { stroke: #56708C; }
+.ns-cordseg.on { stroke: var(--tr-amber); filter: drop-shadow(0 0 6px var(--tr-amber)); }
+.ns-brain { fill: #22364C; stroke: #56708C; stroke-width: 2; }
+.ns-brain.gone { fill: transparent; stroke-dasharray: 6 5; }
+.ns-sbar.s0, .ns-sbar.s2 { fill: var(--tr-blue); }
+.ns-sbar.s1 { fill: var(--tr-red); }
+.ns-stages { display: grid; gap: 8px; }
+.ns-stg { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.ns-stg.cur { border-color: var(--green); }
+.ns-stg b { grid-column: 1 / -1; font-size: 15px; }
+.ns-stg button { min-height: 40px; }
+
+/* Телефон */
+@media (max-width: 1100px) { .ns-pane .layout-2 { grid-template-columns: minmax(0, 1fr) 340px; } }
+@media (max-width: 760px) {
+  .ns-pane .layout-2 { grid-template-columns: 1fr; }
+  .ns-pane .stage { flex: none; min-height: 0; }
+  .ns-stage-arc { aspect-ratio: 800 / 500; }
+  .ns-stage-rfx { aspect-ratio: 700 / 600; }
+  .ns-stage-sil { aspect-ratio: 540 / 640; }
+  .ns-v-sum.stage { aspect-ratio: 4 / 3; }
+  .ns-v-recip { aspect-ratio: 700 / 440; }
+  .ns-v-irr { aspect-ratio: 600 / 470; }
+  .ns-v-sech { aspect-ratio: 700 / 430; }
+  .ns-lbl { font-size: 22px; }
+  .ns-lbl-s { font-size: 19px; }
+  .ns-pc, .ns-po { font-size: 11px; padding: 4px 5px; flex-basis: 26%; }
+  .ns-fib em { font-size: 11px; }
+  .ns-dl { grid-template-columns: 1fr; gap: 2px; }
+  .ns-dl dd { margin-bottom: 6px; }
+  .ns-sbtn { flex: 1 1 28%; padding: 8px 6px; }
+}
+
+/* Холст/схема не задают высоту стола: вписываются в отведённое место */
+.ns-pane .stage > svg, .ns-pane .stage > canvas { position: absolute; inset: 0; }
+.ns-pane .stage { flex: 1 1 0; min-height: 280px; }
+@media (min-width: 761px) { .ns-pane .layout-2 { grid-template-rows: minmax(0, 1fr); } .ns-pane .bench { min-height: 0; } }
+@media (max-width: 760px) { .ns-pane .stage { flex: none; min-height: 0; } }
+/* На компьютере раздел занимает ровно экран: длинные панели прокручиваются, схема не растягивает страницу */
+@media (min-width: 761px) { .ns-pane .layout-2 { height: max(540px, calc(100vh - 146px)); flex: none; } }
+.ns-chrom { max-width: 84px; }
+.ns-mb { margin: 0 0 12px; }

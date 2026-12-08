@@ -1,1 +1,104 @@
-/* excit */
+/* Раздел «Возбудимые ткани» */
+body[data-page="excit"] .ex-host { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+body[data-page="excit"] .ex-host > .layout-2, body[data-page="excit"] .ex-host > .layout-1 { flex: 1; min-height: 0; }
+body[data-page="excit"] .bench { overflow-y: auto; }
+
+/* ---- ползунки ---- */
+.ex-sl { display: block; margin-bottom: 10px; }
+.ex-sl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.ex-sl-val { font-family: var(--num); font-size: 14px; }
+.ex-sl input[type="range"] { width: 100%; accent-color: var(--green); margin: 2px 0 0; }
+.bench .ex-sl { color: var(--bench-ink); }
+.bench .ex-sl input[type="range"] { accent-color: var(--gold); }
+
+.ex-group { margin-bottom: 18px; }
+.ex-group > .h { margin-top: 0; }
+
+/* ---- показания ---- */
+.ex-read { display: grid; grid-template-columns: 1fr 1.2fr; gap: 12px; }
+.ex-rbox { background: rgba(255,255,255,.05); border-radius: 10px; padding: 10px 12px; }
+.panel .ex-rbox { background: var(--paper); }
+.ex-rrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; padding: 2px 0; }
+.ex-rrow b { font-family: var(--num); }
+.ex-big { font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--tr-ecg); }
+.panel .ex-big { color: var(--green); }
+.ex-big span { font-size: 15px; font-weight: 400; }
+.ex-note { margin: 6px 0 0; font-size: 12.5px; }
+.bench .ex-note { color: #AFC3D8; }
+.ex-vm { display: flex; flex-direction: column; }
+
+/* высоты «стола»: фиксируем, иначе один график занимает весь экран и остальное уходит за край */
+.ex-memb, .ex-apstage, .ex-synstage, .ex-condstage, .ex-kymo, .ex-sarc { flex: none; min-height: 0; }
+.ex-memb { height: 330px; }
+.ex-apstage { height: 420px; }
+.ex-synstage { height: 330px; }
+.ex-condstage { height: 150px; }
+.ex-kymo { height: 280px; }
+.ex-sarc { height: 190px; }
+
+.ex-msg { font-size: 14px; }
+.ex-msg-main { margin: 0; }
+.bench .ex-msg-main { color: #fff; }
+.ex-ok { color: var(--tr-ecg); }
+.ex-bad { color: var(--tr-red); }
+
+.ex-btns { margin-bottom: 6px; }
+.ex-exp { font-size: 13px; }
+.ex-exp[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.ex-exp-txt .result { margin-top: 10px; font-size: 13.5px; }
+.ex-exp-txt .result p { margin: 0; }
+.ex-pump legend { font-size: 13px; font-weight: 600; }
+
+details.method { margin: 12px 0 16px; font-size: 13.5px; }
+details.method summary { cursor: pointer; font-weight: 600; color: var(--green); }
+details.method p { color: var(--ink-soft); }
+
+/* ---- графики в панели ---- */
+.ex-sdcanvas, .ex-lfcanvas, .ex-reccanvas { background: var(--bench); border-radius: 10px; overflow: hidden; margin: 8px 0; }
+.ex-sdcanvas { height: 170px; }
+.ex-lfcanvas, .ex-reccanvas { height: 140px; }
+.ex-sdcanvas canvas, .ex-lfcanvas canvas, .ex-reccanvas canvas { display: block; width: 100%; height: 100%; }
+
+/* ---- синапс ---- */
+.ex-synctl { align-items: center; }
+.ex-synctl .ex-stepn { color: var(--bench-soft); font-size: 12.5px; }
+.ex-cond { display: flex; flex-direction: column; gap: 6px; }
+.ex-drugout .ex-rrow { font-size: 14px; }
+.ex-eppbar { position: relative; height: 14px; border-radius: 7px; background: var(--paper); border: 1px solid var(--line); overflow: hidden; margin: 4px 0; }
+.ex-eppbar i { display: block; height: 100%; background: var(--green); }
+.ex-eppbar u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--rust); }
+.ex-drugout .result { margin-top: 10px; }
+.ex-drugout .result p { margin: 4px 0 0; font-size: 13.5px; }
+
+.ex-tab { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ex-tab th, .ex-tab td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+/* без uppercase: «µm» в верхнем регистре превращается в «ΜM» */
+.ex-tab th { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); }
+.ex-tab td.num { font-family: var(--num); white-space: nowrap; }
+
+/* ---- мышца ---- */
+.ex-sarcwrap { display: flex; flex-direction: column; gap: 8px; }
+.ex-sarcstep { font-size: 13.5px; min-height: 2.6em; }
+.ex-sarcctl { align-items: center; }
+.ex-sarcctl .ex-sstepn { color: var(--bench-soft); font-size: 12.5px; }
+.ex-fat { margin-bottom: 14px; }
+
+/* ---- вопросы ---- */
+.ex-quiz { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+.ex-quiz .task { font-size: 14.5px; margin-bottom: 10px; }
+.ex-qrow { margin-top: 10px; }
+.ex-res .result p { margin: 0; }
+
+@media (max-width: 760px) {
+  .ex-read { grid-template-columns: 1fr; }
+  .ex-big { font-size: 26px; }
+  .ex-memb { height: 250px; }
+  .ex-apstage { height: 330px; }
+  .ex-synstage { height: 270px; }
+  .ex-kymo { height: 230px; }
+  .ex-sarc { height: 160px; }
+  .ex-condstage { height: 140px; }
+  .ex-synctl button, .ex-sarcctl button, .ex-btns button { flex: 1 1 42%; }
+  .ex-tab { font-size: 12px; }
+  .ex-sl input[type="range"] { height: 26px; }
+}
