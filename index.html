@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physiologia</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/heart.css">
+<link rel="stylesheet" href="css/excit.css">
+<link rel="stylesheet" href="css/neuro.css">
+<link rel="stylesheet" href="css/resp.css">
+<link rel="stylesheet" href="css/blood.css">
+<link rel="stylesheet" href="css/circ.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="pulse-ico" viewBox="0 0 30 22" aria-hidden="true"><path d="M1 13h7l2-5 3 11 4-17 3 11h9" fill="none" stroke="#C0303F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span class="brand-la">Physiologia</span>
+    <span class="brand-ru" data-i18n="brandSub"></span>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="top-right">
+    <div class="lang" role="group" data-i18n-aria="langAria">
+      <button data-lang="ru" aria-pressed="true">RU</button><button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="link-btn" id="aboutBtn" data-i18n="about"></button>
+  </div>
+</header>
+<div id="pages"></div>
+<footer class="foot" data-i18n="foot"></footer>
+<dialog id="aboutDlg">
+  <div data-i18n-html="aboutHtml"></div>
+  <button class="primary" id="aboutClose" data-i18n="close"></button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
