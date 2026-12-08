@@ -1,1 +1,167 @@
-/* resp */
+/* Стили раздела resp (Дыхание) */
+.rs-box { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.rs-box > .layout-2 { flex: 1; }
+.rs-root .bench { min-height: 0; }
+/* Компьютер: высота раздела = высота окна (задаёт resp.js), длинная панель прокручивается сама */
+@media (min-width: 761px) {
+  .rs-root .rs-box { flex: none; }
+  .rs-root .rs-box > .layout-2 { min-height: 0; height: 100%; }
+  .rs-root .layout-2 > .bench, .rs-root .layout-2 > .panel { min-height: 0; }
+  .rs-root .layout-2 > .bench { overflow-y: auto; }
+}
+.rs-note { margin: 0; font-size: 12px; color: var(--bench-soft); }
+.rs-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Сегментированный выбор */
+.rs-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+.rs-seg button { border: 0; background: transparent; color: var(--bench-ink); padding: 7px 13px; border-radius: 7px; font-weight: 600; font-size: 14px; min-height: 36px; }
+.rs-seg button[aria-pressed="true"] { background: var(--gold); color: var(--bench); }
+.panel .rs-seg { background: var(--paper); border-color: var(--line); }
+.panel .rs-seg button { color: var(--ink-soft); }
+.panel .rs-seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* Кнопки на тёмном столе */
+.rs-btn { border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06); color: var(--bench-ink); border-radius: 9px; padding: 8px 13px; font-size: 14px; font-weight: 600; min-height: 40px; }
+.rs-btn:hover:not(:disabled) { border-color: rgba(255,255,255,.6); }
+.rs-btn.on { background: var(--gold); border-color: var(--gold); color: var(--bench); }
+.panel .rs-btn { border-color: var(--line); background: #fff; color: var(--ink); text-align: left; }
+.panel .rs-btn.on { background: var(--rust); border-color: var(--rust); color: #fff; }
+.rs-acts { display: grid; gap: 6px; margin-bottom: 12px; }
+
+/* Спирометрия */
+.rs-stage { min-height: 320px; background: var(--bench-2); }
+.rs-ctrl { gap: 8px; }
+.rs-hold { border: 2px solid var(--tr-ecg); background: rgba(79,224,138,.1); color: #DFFFEA; border-radius: 12px; padding: 10px 18px; font-weight: 700; font-size: 15px; min-height: 48px;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.rs-hold small { font-weight: 400; opacity: .75; }
+.rs-hold.on { background: var(--tr-ecg); color: var(--bench); }
+.rs-readout { margin-left: auto; font-size: 13.5px; color: var(--bench-soft); }
+.rs-readout b { color: var(--bench-ink); font-size: 15px; }
+.rs-curinfo { font-size: 13.5px; color: var(--bench-ink); flex: 1; min-width: 200px; }
+.rs-subj { margin-bottom: 14px; }
+.rs-subj-row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.rs-subj .h { margin: 0 0 2px; }
+.rs-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.rs-tbl th, .rs-tbl td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rs-tbl th { font-size: 12px; color: var(--ink-soft); font-weight: 600; }
+.rs-tbl td.num { white-space: nowrap; font-size: 12.5px; }
+@media (max-width: 760px) { .rs-tbl td.num { white-space: normal; } .rs-tbl { font-size: 13px; } }
+.rs-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-bottom: 8px; }
+.rs-f { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--ink-soft); }
+.rs-f input { font: 15px var(--num); padding: 8px 9px; border: 1px solid var(--line); border-radius: 8px; width: 100%; min-height: 40px; color: var(--ink); }
+.rs-f input:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: var(--green); }
+.rs-formula { margin: 0 0 8px; }
+.rs-pan h3.h { margin-top: 14px; }
+.rs-pan .chips.stack { margin-bottom: 10px; }
+.rs-ok { color: var(--ink); }
+.rs-ok::marker { color: var(--ok); }
+.rs-bad::marker { color: var(--bad); }
+.result li.rs-ok { list-style: none; margin-left: -16px; }
+.result li.rs-bad { list-style: none; margin-left: -16px; }
+.rs-rv { margin-bottom: 4px; }
+.rs-bars { width: 100%; max-width: 470px; height: auto; display: block; margin-top: 6px; }
+.rs-bt { font: 12.5px var(--ui); fill: var(--ink); }
+.rs-bt .num { font-family: var(--num); }
+
+/* Механика */
+.rs-mgrid { display: grid; grid-template-columns: minmax(250px, 370px) minmax(0, 1fr); gap: 14px; flex: 1; min-height: 380px; }
+.rs-donders { display: flex; align-items: center; justify-content: center; min-height: 0; }
+.rs-dsvg { width: 100%; max-height: 100%; height: auto; display: block; }
+.rs-knob { cursor: ns-resize; touch-action: none; }
+.rs-knob:focus-visible { outline: none; stroke: var(--gold); stroke-width: 4; }
+.rs-mstage { min-height: 380px; background: var(--bench-2); }
+.rs-mctrl { gap: 10px; }
+.rs-slider { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--bench-soft); min-width: 220px; flex: 1; }
+.rs-slider input { width: 100%; accent-color: var(--gold); height: 28px; }
+.panel .rs-slider { color: var(--ink-soft); }
+.panel .rs-slider input { accent-color: var(--green); }
+.rs-mread, .rs-gread, .rs-rread { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 14px; font-size: 13px; color: var(--bench-soft); }
+.rs-mread > div, .rs-gread > div, .rs-rread > div { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
+.rs-mread span:first-child, .rs-gread span:first-child, .rs-rread span:first-child { width: 100%; font-size: 12px; }
+.rs-mread b, .rs-gread b, .rs-rread b { font-size: 17px; color: var(--bench-ink); }
+.rs-rread .rs-ext { grid-column: 1 / -1; display: block; }
+.rs-holdt { color: var(--gold); font-weight: 700; }
+.rs-ptxmsg { margin: 10px 0; }
+
+/* Газообмен */
+.rs-gstage { min-height: 360px; background: var(--bench-2); }
+.rs-presets { margin-bottom: 10px; }
+.rs-sliders { display: grid; gap: 6px; margin-bottom: 12px; }
+.rs-gs > span { display: flex; justify-content: space-between; gap: 8px; }
+.rs-gs b { color: var(--ink); }
+.rs-p50card { margin-bottom: 12px; }
+.rs-p50 { font-size: 15px; }
+.rs-p50 b { font-size: 22px; color: var(--rust); }
+.rs-gexp { font-size: 14px; }
+.rs-gexp p { margin: 0 0 8px; }
+.rs-tbtns { margin-top: 6px; }
+.rs-path { flex: 1; overflow-y: auto; }
+.rs-pp { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.rs-pp-l { font-weight: 600; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.rs-pp-n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--bench-2); border: 1px solid var(--bench-soft); font: 12px/20px var(--num); text-align: center; }
+.rs-pp-bars { display: grid; gap: 4px; }
+.rs-bar { position: relative; height: 22px; background: rgba(255,255,255,.04); border-radius: 4px; overflow: hidden; }
+.rs-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.rs-bar.o2 i { background: rgba(255,90,106,.55); }
+.rs-bar.co2 i { background: rgba(111,183,255,.5); }
+.rs-bar span { position: relative; padding-left: 8px; font-size: 13px; line-height: 22px; color: #fff; white-space: nowrap; }
+.rs-pp-note { font-size: 12.5px; color: var(--gold); padding: 4px 0 4px 32px; }
+.rs-pp-ex { font-size: 13.5px; color: #C9D8E6; }
+.rs-path hr { border: 0; border-top: 1px dashed rgba(255,255,255,.2); margin: 8px 0; }
+
+/* Регуляция */
+.rs-rgrid { display: grid; grid-template-columns: minmax(240px, 330px) minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0; }
+.rs-scheme { display: flex; flex-direction: column; min-height: 0; }
+.rs-svgbox { flex: 1; min-height: 0; display: flex; justify-content: center; }
+.rs-ssvg { width: 100%; max-height: 470px; height: auto; }
+.rs-sinfo { font-size: 13px; color: #C9D8E6; min-height: 4.5em; margin-top: 4px; }
+.rs-sinfo b { color: #fff; }
+.rs-rright { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rs-rstage { min-height: 320px; background: var(--bench-2); }
+.rs-brain { fill: #2A3D54; stroke: #4C6684; stroke-width: 1.5; }
+.rs-n { fill: none; stroke: #4C6684; stroke-width: 2; stroke-dasharray: 5 4; }
+.rs-n.rs-motor { stroke-dasharray: none; stroke: #6F87A3; }
+.rs-vessel { fill: none; stroke: #B5404E; stroke-width: 5; stroke-linecap: round; }
+.rs-el { cursor: pointer; }
+.rs-el text { font: 12px var(--ui); fill: #C9D6E4; }
+.rs-el text.rs-in { font: 600 9px var(--ui); fill: #0C1520; pointer-events: none; }
+.rs-el .rs-shape { fill: #3B5372; stroke: #7FA0C4; stroke-width: 1.5; transition: fill .2s, stroke .2s; }
+.rs-el path.rs-shape[fill="none"] { stroke: #3B5372; }
+.rs-el.on .rs-shape { fill: var(--gold); stroke: #FFE2A3; filter: drop-shadow(0 0 5px rgba(255,194,74,.8)); }
+.rs-el.on path.rs-shape[fill="none"] { stroke: var(--gold); fill: none; }
+.rs-el.on text { fill: #FFE2A3; }
+.rs-el.sel text { text-decoration: underline; }
+.rs-el:focus-visible { outline: none; }
+.rs-el:focus-visible .rs-shape { stroke: #fff; stroke-width: 3; }
+.rs-tiny { font: 11px var(--ui); fill: var(--bench-soft); }
+.rs-ev { margin: 4px 0 12px; font-size: 14px; }
+.rs-ev p { margin: 6px 0 0; }
+.rs-speed { margin-bottom: 8px; }
+.rs-mixes label { font-size: 14px; }
+
+.rs-q { font-weight: 600; margin: 0 0 8px; }
+
+/* Планшет */
+@media (max-width: 1100px) {
+  .rs-mgrid, .rs-rgrid { grid-template-columns: 1fr; }
+  .rs-donders { max-height: 360px; }
+  .rs-dsvg { max-width: 330px; }
+  .rs-ssvg { max-width: 360px; }
+}
+/* Телефон */
+@media (max-width: 760px) {
+  .rs-stage, .rs-gstage { min-height: 300px; }
+  .rs-mstage { min-height: 360px; }
+  .rs-rstage { min-height: 280px; }
+  .rs-form { grid-template-columns: 1fr 1fr; }
+  .rs-pp { grid-template-columns: 1fr; gap: 4px; }
+  .rs-pp-note { padding-left: 0; }
+  .rs-readout { margin-left: 0; width: 100%; }
+  .rs-hold { width: 100%; }
+  .rs-live-ctrl .rs-btn { flex: 1 1 45%; }
+  .rs-seg button { padding: 8px 11px; }
+  .bench .rs-seg { width: 100%; }
+  .bench .rs-seg button { flex: 1 1 auto; }
+}
+/* canvas не должен влиять на размер своего контейнера (иначе растёт вместе с ним) */
+.rs-root .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
